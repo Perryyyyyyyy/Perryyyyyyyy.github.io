@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Story to Merge — Perry Qiu</title>
+  <meta name="description" content="Work sample: delivering user stories and bug fixes every sprint in an enterprise Angular + Spring Boot application.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0f14'/%3E%3Ctext x='10' y='44' font-family='monospace' font-size='34' fill='%237ee787'%3E&gt;_%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="artifact-page">
+
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html"><span class="user">perry@uoft</span>:<span class="path">~/portfolio/artifacts</span>$<span class="cursor"></span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">./about</a></li>
+      <li><a href="../index.html#work-term">./work-term</a></li>
+      <li><a href="../index.html#artifacts" class="active">./artifacts</a></li>
+      <li><a href="../index.html#projects">./projects</a></li>
+      <li><a href="../resume.html">./resume</a></li>
+      <li><a href="../index.html#contact">./contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="crumbs"><a href="../index.html">~</a> / <a href="../index.html#artifacts">artifacts</a> / 02-daily-delivery.md</div>
+
+    <header class="artifact-head">
+      <span class="status done">ongoing · Sep 2026 – present</span>
+      <h1>From Story to Merge: Daily Feature &amp; Bug-Fix Delivery</h1>
+      <p class="caption">How I pick up user stories every sprint and take them from acceptance criteria to merged code in an enterprise Angular + Spring Boot application, starting from zero Angular experience.</p>
+      <div class="meta-grid">
+        <div><div class="k">Last updated</div><div class="v">December 2026</div></div>
+        <div><div class="k">Role</div><div class="v">Junior Full Stack Developer</div></div>
+        <div><div class="k">Context</div><div class="v">Agile sprint team</div></div>
+        <div><div class="k">Stack</div><div class="v">Angular · TypeScript · Spring Boot · SQL</div></div>
+      </div>
+    </header>
+
+    <div class="artifact-body">
+      <aside class="toc">
+        <div class="label">// on this page</div>
+        <ol>
+          <li><a href="#sample">The sample</a></li>
+          <li><a href="#situation">Situation</a></li>
+          <li><a href="#task">Task</a></li>
+          <li><a href="#action">Action</a></li>
+          <li><a href="#result">Result</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </aside>
+
+      <article class="prose">
+        <section id="sample">
+          <h2>The sample</h2>
+
+          <h3>My story-to-merge routine</h3>
+          <div class="pipeline six">
+            <div class="step"><b>Pick up</b><span>Take a story or bug from the sprint board</span></div>
+            <div class="step"><b>Clarify</b><span>Confirm acceptance criteria with the analyst</span></div>
+            <div class="step"><b>Trace</b><span>Follow the flow: Angular → API → Spring → DB</span></div>
+            <div class="step"><b>Build &amp; test</b><span>Implement, debug and test locally</span></div>
+            <div class="step"><b>Review</b><span>Open a pull request and act on feedback</span></div>
+            <div class="step"><b>Merge</b><span>Ship it within the sprint</span></div>
+          </div>
+
+          <h3 style="margin-top:32px">My debugging playbook</h3>
+          <div class="rules">
+            <div><span class="n">rule 01</span><b>Read the stack trace to the bottom</b><span>The real cause is usually a few "Caused by" lines down, often inside a library.</span></div>
+            <div><span class="n">rule 02</span><b>Code bug or data problem?</b><span>Compare against an existing feature that runs the same query before touching my own code.</span></div>
+            <div><span class="n">rule 03</span><b>The server is the real gate</b><span>A disabled button is just user experience. Permission and validation checks belong in the API.</span></div>
+          </div>
+
+          <h3 style="margin-top:32px">A code-review conversation</h3>
+          <figure class="figure">
+            <div class="window">
+              <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>pull-request · feature/policy-module<span class="tag" style="margin-left:auto;color:var(--green)">✓ resolved</span></div>
+              <div class="review">
+                <div class="review-file">src/app/…/policy-modal.component.ts</div>
+                <div class="comment">
+                  <div class="avatar">RV</div>
+                  <div><div class="who">Reviewer <span>team</span></div><p>The success toast and notice don't match the design system: the title should be bold after "Success!", and the notice icon shouldn't wrap onto its own line.</p></div>
+                </div>
+                <div class="comment me">
+                  <div class="avatar">PQ</div>
+                  <div><div class="who">Perry Qiu <span>author</span></div><p>Fixed. I used a template toast to bold the title and scoped the white-space style to the text instead of the component host. The popover clipping comes from the library's fixed placement, so I suggest we make room in our own modal footer rather than patch the shared library.</p></div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figcaption">Paraphrased from a real review thread. The original lives in the team's private repository.</figcaption>
+          </figure>
+        </section>
+
+        <div data-annotation>
+          <p class="wordcount" data-wordcount></p>
+
+          <section id="situation">
+            <h2><span class="letter">S</span>Situation</h2>
+            <p>The SIS team's large refactoring effort had already finished by the time I joined, so my work is a steady stream of user stories: new features and bug fixes across the CIS Angular front end and Spring Boot back end. When I started, I had never written Angular or worked in a Spring codebase this size.</p>
+          </section>
+
+          <section id="task">
+            <h2><span class="letter">T</span>Task</h2>
+            <p>Each sprint: pick up stories, deliver them on time against the acceptance criteria, and get them through code review, while learning Angular, TypeScript and Spring on the job.</p>
+          </section>
+
+          <section id="action">
+            <h2><span class="letter">A</span>Action</h2>
+            <p>I built a routine I can repeat. Before coding, I confirm the acceptance criteria with the analyst, and I check with my mentor before touching shared code. I trace every story through each layer it touches. When something breaks, I read the stack trace to the bottom and rule out data problems before changing code. I use AI tools to learn unfamiliar Angular and Spring patterns faster, but I verify every suggestion before it reaches a pull request. In review, I treat each comment as a lesson and work within the rules of the shared component library instead of working around them.</p>
+          </section>
+
+          <section id="result">
+            <h2><span class="letter">R</span>Result</h2>
+            <p>In four months I went from no Angular experience to delivering features and fixes on my own. In my mid-term evaluation, my manager named <strong>effective use of AI</strong> and <strong>completion of tasks on time</strong> among my top strengths, and agreed that I meet deadlines and use feedback to improve my work.</p>
+          </section>
+
+          <section id="reflection">
+            <h2><span class="letter">R</span>Reflection</h2>
+            <p>Delivering small pieces every sprint taught me that reliability is a habit, not a burst of effort. Next term I want to tell my team about progress and blockers earlier with short updates, and to write clear hand-over notes whenever a task moves between people.</p>
+          </section>
+        </div>
+
+        <section id="skills">
+          <h3>Skills demonstrated</h3>
+          <div class="chips"><span class="chip orange">Angular</span><span class="chip">TypeScript</span><span class="chip blue">Spring Boot</span><span class="chip green">SQL</span><span class="chip purple">AI-assisted development</span><span class="chip">Debugging</span><span class="chip">Code review</span><span class="chip">Agile delivery</span></div>
+        </section>
+      </article>
+    </div>
+
+    <nav class="pager">
+      <a href="policy-module.html"><span class="dir">← previous</span>Policy Management Module</a>
+      <a class="next" href="professional-growth.html"><span class="dir">next →</span>Growing as a Professional</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span data-year>2026</span> Perry Qiu</span>
+    <span>artifact 02 · last updated Dec 2026</span>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

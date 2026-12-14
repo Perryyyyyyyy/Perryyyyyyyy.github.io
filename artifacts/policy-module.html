@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy Management Module — Perry Qiu</title>
+  <meta name="description" content="Work sample: a full-stack policy management module I built independently for U of T's Course Information System.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0f14'/%3E%3Ctext x='10' y='44' font-family='monospace' font-size='34' fill='%237ee787'%3E&gt;_%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="artifact-page">
+
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html"><span class="user">perry@uoft</span>:<span class="path">~/portfolio/artifacts</span>$<span class="cursor"></span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">./about</a></li>
+      <li><a href="../index.html#work-term">./work-term</a></li>
+      <li><a href="../index.html#artifacts" class="active">./artifacts</a></li>
+      <li><a href="../index.html#projects">./projects</a></li>
+      <li><a href="../resume.html">./resume</a></li>
+      <li><a href="../index.html#contact">./contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="crumbs"><a href="../index.html">~</a> / <a href="../index.html#artifacts">artifacts</a> / 01-policy-module.md</div>
+
+    <header class="artifact-head">
+      <span class="status done">completed · Fall 2026</span>
+      <h1>Policy Management Module</h1>
+      <p class="caption">A full-stack module I built independently for U of T's Course Information System. Department and faculty administrators use it to create, view, edit and delete the policy statements that instructors add to their course syllabi.</p>
+      <div class="meta-grid">
+        <div><div class="k">Last updated</div><div class="v">December 2026</div></div>
+        <div><div class="k">Role</div><div class="v">Junior Full Stack Developer</div></div>
+        <div><div class="k">Context</div><div class="v">Independent, with mentor review</div></div>
+        <div><div class="k">Stack</div><div class="v">Angular 21 · Spring Boot · Hibernate · SQL Server</div></div>
+      </div>
+    </header>
+
+    <div class="artifact-body">
+      <aside class="toc">
+        <div class="label">// on this page</div>
+        <ol>
+          <li><a href="#sample">Interactive demo</a></li>
+          <li><a href="#situation">Situation</a></li>
+          <li><a href="#task">Task</a></li>
+          <li><a href="#action">Action</a></li>
+          <li><a href="#result">Result</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </aside>
+
+      <article class="prose">
+        <section id="sample">
+          <h2>Interactive demo</h2>
+
+          <div class="callout"><b>// confidentiality note</b>This is a replica I built to show the feature's behaviour, using invented departments, policies and dates. It contains no proprietary code, data or infrastructure details.</div>
+
+          <figure class="figure">
+            <div class="window">
+              <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>policy-module-demo.html<span style="margin-left:auto">live · try it ↓</span></div>
+              <iframe class="embed" src="policy-module-demo.html" title="Interactive policy management module case study" loading="lazy"></iframe>
+            </div>
+            <div class="embed-actions">
+              <span class="figcaption" style="margin:0">Switch roles and the syllabus builder's state, then create, edit or delete a statement. Try reusing an existing title.</span>
+              <a class="btn" href="policy-module-demo.html" target="_blank" rel="noopener">Open full screen ↗</a>
+            </div>
+          </figure>
+        </section>
+
+        <div data-annotation>
+          <p class="wordcount" data-wordcount></p>
+
+          <section id="situation">
+            <h2><span class="letter">S</span>Situation</h2>
+            <p>The Course Information System (CIS) is the enterprise Angular + Spring Boot application U of T uses to manage course information, including the syllabi instructors build each term. Departments and faculties needed a way to manage the policy statements in those syllabi, such as academic integrity, accessibility and generative-AI use. No page for it existed.</p>
+          </section>
+
+          <section id="task">
+            <h2><span class="letter">T</span>Task</h2>
+            <p>I was given the whole module as five connected user stories: a read-only dashboard, then create, view, edit and delete, later extended to a second role, the registrar's office. I owned it end to end, from data access and six REST endpoints to the Angular UI. My mentor reviewed design decisions, and an analyst owned the acceptance criteria.</p>
+          </section>
+
+          <section id="action">
+            <h2><span class="letter">A</span>Action</h2>
+            <p>I built the read path first, then the write path, then hardened both. Each serious bug started as a confusing symptom, and I tracked each one down to its root cause:</p>
+            <ul>
+              <li>A save that rolled back with <em>"can't update read-only object"</em> turned out to be Hibernate dirty checking colliding with a read-only cache. I switched to guarded JPQL bulk statements instead of changing a shared entity.</li>
+              <li>A lock that never unlocked came from a reused session list that labelled future sessions "Past". I now select sessions by term code, and the API enforces the same rule.</li>
+              <li>In my own review before merging, I caught an edit that could leak into other departments' syllabi, and added guards against it.</li>
+            </ul>
+            <p>Every modal also had to meet AODA accessibility requirements: focus traps, error summaries and labelled icon buttons.</p>
+          </section>
+
+          <section id="result">
+            <h2><span class="letter">R</span>Result</h2>
+            <p>All five stories were delivered in a single pull request: 2,600+ lines across 30+ files, two admin roles served by one page, and server-side checks for permissions, ownership and the module lock. I addressed the review feedback without forking the shared design-system components.</p>
+          </section>
+
+          <section id="reflection">
+            <h2><span class="letter">R</span>Reflection</h2>
+            <p>This was the first time I owned a feature this large in someone else's codebase. I learned to read a stack trace to the bottom, to separate code bugs from data problems with evidence, and to ask before changing shared code. If I built it again, I would write down the lock rules and edge cases with the analyst before coding, and post short progress updates more often. Both would have saved a round of rework.</p>
+          </section>
+        </div>
+
+        <section id="skills">
+          <h3>Skills demonstrated</h3>
+          <div class="chips"><span class="chip orange">Angular · signals · RxJS</span><span class="chip blue">Spring Boot · JAX-RS</span><span class="chip purple">Hibernate / JPA</span><span class="chip green">SQL Server</span><span class="chip">REST API design</span><span class="chip">Accessibility (AODA)</span><span class="chip">Root-cause debugging</span></div>
+        </section>
+      </article>
+    </div>
+
+    <nav class="pager">
+      <a href="../index.html#artifacts"><span class="dir">← back</span>All artifacts</a>
+      <a class="next" href="daily-delivery.html"><span class="dir">next →</span>From Story to Merge</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span data-year>2026</span> Perry Qiu</span>
+    <span>artifact 01 · last updated Dec 2026</span>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

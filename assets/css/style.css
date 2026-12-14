@@ -295,7 +295,7 @@ span.todo { padding: 1px 6px; display: inline; }
 .prose ul { padding-left: 20px; margin: 0 0 14px; }
 .prose li { margin-bottom: 6px; }
 .prose strong { color: var(--text); }
-.wordcount { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.wordcount { display: none; } /* dev helper: set to block to see the count */
 
 .figure { margin: 0 0 12px; }
 .figcaption { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 10px; }
@@ -445,4 +445,47 @@ blockquote.todo { border-left-style: dashed; }
   .resume li, .resume p, .resume .sub { color: #222; }
   .resume .current { display: none; }
   @page { margin: 14mm 16mm; }
+}
+
+/* ==========================================================
+   Embeds, evaluation highlights, checklists
+   ========================================================== */
+.embed { width: 100%; height: 760px; border: 0; display: block; background: #fff; }
+.embed-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+
+.figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 22px; }
+.figs div { background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+.figs b { display: block; font-family: var(--mono); font-size: 26px; color: var(--green); line-height: 1.15; }
+.figs span { font-size: 13px; color: var(--muted); }
+
+.strengths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.strengths div { background: linear-gradient(160deg, rgba(126,231,135,.10), transparent 70%), var(--bg-2); border: 1px solid rgba(126,231,135,.35); border-radius: var(--radius); padding: 18px; }
+.strengths .rank { font-family: var(--mono); font-size: 12px; color: var(--green); }
+.strengths b { display: block; font-size: 18px; color: var(--text); margin-top: 6px; line-height: 1.3; }
+
+.checks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 22px; }
+.checks li { position: relative; padding-left: 28px; color: var(--text-2); font-size: 14.5px; margin: 0; }
+.checks li::before { content: "✓"; position: absolute; left: 0; top: 0; font-family: var(--mono); color: var(--green); font-weight: 700; }
+
+.goal-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.goal-cards div { background: var(--bg-2); border: 1px solid var(--border); border-left: 3px solid var(--blue); border-radius: 0 8px 8px 0; padding: 14px 16px; }
+.goal-cards b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+.goal-cards span { font-size: 14px; color: var(--text-2); }
+
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.rules div { background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.rules .n { font-family: var(--mono); font-size: 12px; color: var(--green); }
+.rules b { display: block; color: var(--text); margin: 4px 0 6px; font-size: 15.5px; line-height: 1.3; }
+.rules span { font-size: 14px; color: var(--text-2); line-height: 1.5; display: block; }
+
+.pipeline.six { grid-template-columns: repeat(6, 1fr); }
+
+@media (max-width: 920px) {
+  .figs, .goal-cards, .checks { grid-template-columns: 1fr 1fr; }
+  .strengths, .rules { grid-template-columns: 1fr; }
+  .pipeline.six { grid-template-columns: 1fr 1fr; }
+  .embed { height: 640px; }
+}
+@media (max-width: 640px) {
+  .checks, .goal-cards { grid-template-columns: 1fr; }
 }
