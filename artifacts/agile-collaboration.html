@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agile Delivery &amp; Code Review — Perry Qiu</title>
+  <meta name="description" content="Work sample: working in an Agile sprint team, code review and documentation at U of T ITS.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0f14'/%3E%3Ctext x='10' y='44' font-family='monospace' font-size='34' fill='%237ee787'%3E&gt;_%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="artifact-page">
+
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html"><span class="user">perry@uoft</span>:<span class="path">~/portfolio/artifacts</span>$<span class="cursor"></span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">./about</a></li>
+      <li><a href="../index.html#work-term">./work-term</a></li>
+      <li><a href="../index.html#artifacts" class="active">./artifacts</a></li>
+      <li><a href="../index.html#projects">./projects</a></li>
+      <li><a href="../resume.html">./resume</a></li>
+      <li><a href="../index.html#contact">./contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="crumbs"><a href="../index.html">~</a> / <a href="../index.html#artifacts">artifacts</a> / 03-agile-collaboration.md</div>
+
+    <header class="artifact-head">
+      <span class="status draft">draft</span>
+      <h1>Agile Delivery &amp; Code Review</h1>
+      <p class="caption">How I work inside a sprint team: planning and estimating, giving and receiving code review, and writing documentation that the next developer can use. <span class="todo">could become a Power BI report sample instead, if you worked on one</span></p>
+      <div class="meta-grid">
+        <div><div class="k">Last updated</div><div class="v">December 2026</div></div>
+        <div><div class="k">Role</div><div class="v">Junior Full Stack Developer</div></div>
+        <div><div class="k">Context</div><div class="v">Team: SIS sprint team</div></div>
+        <div><div class="k">Tools</div><div class="v"><span class="todo">Azure DevOps / Jira / Confluence?</span></div></div>
+      </div>
+    </header>
+
+    <div class="artifact-body">
+      <aside class="toc">
+        <div class="label">// on this page</div>
+        <ol>
+          <li><a href="#sample">The sample</a></li>
+          <li><a href="#situation">Situation</a></li>
+          <li><a href="#task">Task</a></li>
+          <li><a href="#action">Action</a></li>
+          <li><a href="#result">Result</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </aside>
+
+      <article class="prose">
+        <section id="sample">
+          <h2>The sample</h2>
+
+          <h3>One sprint, end to end</h3>
+          <div class="pipeline">
+            <div class="step"><b>Planning</b><span>Pick up and estimate tickets</span></div>
+            <div class="step"><b>Build</b><span>Branch, implement, test</span></div>
+            <div class="step"><b>Code review</b><span>Open a PR and respond to comments</span></div>
+            <div class="step"><b>Demo</b><span>Show the work to the team</span></div>
+            <div class="step"><b>Retro</b><span>What to keep and what to change</span></div>
+          </div>
+          <p class="todo" style="margin-top:14px">Adjust to your team's real cadence (sprint length, stand-ups, demo or not).</p>
+
+          <h3 style="margin-top:32px">A code-review conversation</h3>
+          <figure class="figure">
+            <div class="window">
+              <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>pull-request · feature/xxx → develop<span class="tag" style="margin-left:auto;color:var(--green)">✓ approved</span></div>
+              <div class="review">
+                <div class="review-file">src/main/java/…/CourseService.java <span>line 42</span></div>
+                <div class="comment">
+                  <div class="avatar">SD</div>
+                  <div><div class="who">Senior Developer <span>reviewer</span></div><p class="todo">A real (paraphrased) comment you received, e.g. "This query runs inside the loop. Can we fetch everything in one call?"</p></div>
+                </div>
+                <div class="comment me">
+                  <div class="avatar">PQ</div>
+                  <div><div class="who">Perry Qiu <span>author</span></div><p class="todo">How you responded or fixed it.</p></div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="figcaption">Paraphrased and anonymized. The real thread lives in the team's private repository.</figcaption>
+          </figure>
+
+          <h3 style="margin-top:32px">Feedback</h3>
+          <blockquote class="quote todo">A short quote from your supervisor or senior dev: mid-term evaluation, a Teams message, or an email. Ask them first.</blockquote>
+        </section>
+
+        <div data-annotation>
+          <p class="wordcount" data-wordcount></p>
+
+          <section id="situation">
+            <h2><span class="letter">S</span>Situation</h2>
+            <p class="todo">Team size and roles (developers, analysts, designers), how sprints run, and what it was like joining as a co-op student.</p>
+          </section>
+
+          <section id="task">
+            <h2><span class="letter">T</span>Task</h2>
+            <p class="todo">Your responsibilities in the process: taking tickets, estimating, reviewing others' PRs, writing docs?</p>
+          </section>
+
+          <section id="action">
+            <h2><span class="letter">A</span>Action</h2>
+            <p class="todo">Concrete things you did to collaborate well, such as asking good questions, writing PR descriptions, or documenting setup steps. Include one challenge, like unclear requirements or tough review feedback.</p>
+          </section>
+
+          <section id="result">
+            <h2><span class="letter">R</span>Result</h2>
+            <p class="todo">Number of tickets or PRs delivered, review turnaround, docs others now use, and feedback received.</p>
+          </section>
+
+          <section id="reflection">
+            <h2><span class="letter">R</span>Reflection</h2>
+            <p class="todo">Compare with working alone or leading Smart Air: what changed in how you communicate and how you write code for reviewers, and the goal for the next 4 months.</p>
+          </section>
+        </div>
+
+        <section id="skills">
+          <h3>Skills demonstrated</h3>
+          <div class="chips"><span class="chip green">Agile / Scrum</span><span class="chip">Code review</span><span class="chip blue">Technical writing</span><span class="chip">Git workflow</span><span class="chip orange">Communication</span><span class="chip purple">Teamwork</span></div>
+        </section>
+      </article>
+    </div>
+
+    <nav class="pager">
+      <a href="cis-feature.html"><span class="dir">← previous</span>Full-Stack Feature in CIS</a>
+      <a class="next" href="../index.html#projects"><span class="dir">next →</span>Other projects</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span data-year>2026</span> Perry Qiu</span>
+    <span>artifact 03 · last updated Dec 2026</span>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume — Perry Qiu</title>
+  <meta name="description" content="Resume of Perry (Pengyu) Qiu — full-stack developer, Computer Science (Co-op) at UTSC.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0f14'/%3E%3Ctext x='10' y='44' font-family='monospace' font-size='34' fill='%237ee787'%3E&gt;_%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="user">perry@uoft</span>:<span class="path">~/portfolio/resume</span>$<span class="cursor"></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">./about</a></li>
+      <li><a href="index.html#work-term">./work-term</a></li>
+      <li><a href="index.html#artifacts">./artifacts</a></li>
+      <li><a href="index.html#projects">./projects</a></li>
+      <li><a href="resume.html" class="active">./resume</a></li>
+      <li><a href="index.html#contact">./contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="resume-wrap">
+  <div class="container">
+    <div class="resume-actions">
+      <span class="note">// updated Dec 2026 · includes current work term</span>
+      <button class="btn primary" data-print>Download PDF ⤓</button>
+    </div>
+
+    <article class="resume">
+      <header>
+        <h1>PENGYU QIU (PERRY)</h1>
+        <div class="links">
+          <a href="mailto:pengyu.qiu@mail.utoronto.ca">pengyu.qiu@mail.utoronto.ca</a>
+          <a href="https://github.com/Perryyyyyyyy" target="_blank" rel="noopener">github.com/Perryyyyyyyy</a>
+          <a href="https://www.linkedin.com/in/pengyu-qiu" target="_blank" rel="noopener">linkedin.com/in/pengyu-qiu</a>
+        </div>
+      </header>
+
+      <h2>Summary of Qualifications</h2>
+      <ul>
+        <li><b>Full-stack developer</b>: shipped a production web platform (<b>React + TypeScript</b>, <b>Node.js/Express</b>, <b>PostgreSQL</b>) serving ~200 users and <b>~3,000 transactions/month</b>; now building <b>Java (Spring Boot) + Angular</b> systems at U of T</li>
+        <li><b>LLM applications</b>: built a <b>retrieval-augmented (RAG)</b> agent with a stateful <b>tool-calling loop</b> and <b>human-in-the-loop guardrails</b> on the <b>Anthropic Claude API</b></li>
+        <li><b>Agile and quality-focused</b>: <b>Git/GitHub</b>, <b>Jira</b>, code reviews, weekly sprints; tested code (<b>JUnit + Mockito</b>, <b>~95% coverage</b>)</li>
+        <li>Proficient in <b>Java</b>, <b>TypeScript</b>, <b>JavaScript</b>, <b>Python</b>, <b>SQL</b>, and <b>C</b></li>
+      </ul>
+
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head"><b>University of Toronto Scarborough</b><span class="date">Sep 2024 – Sep 2028 (Expected)</span></div>
+        <p>Honours Bachelor of Computer Science (Co-op), <b>Software Engineering stream</b>, 3rd year</p>
+        <p>Award: <b>President's Scholarship of Excellence Program ($15,000)</b></p>
+        <p>Relevant Courses: Databases (CSCC43), Web Development (CSCC09), Software Design in Java (CSCB07)</p>
+      </div>
+
+      <h2>Work Experience</h2>
+      <div class="entry">
+        <div class="entry-head"><b>University of Toronto, Information Technology Services (SIS): Junior Full Stack Developer<span class="current">current</span></b><span class="date">Sep 2026 – Present</span></div>
+        <ul>
+          <li>Develop and maintain the <b>Course Information System (CIS)</b>, an enterprise <b>Java (Spring Boot) + Angular</b> web application supporting academic operations across the university, within an <b>Agile</b> sprint team</li>
+          <li><b>Refactor legacy Java code</b> using <b>AI-assisted development tools</b> and debug issues across the Angular front end and Spring Boot back end, participating in <b>code reviews</b> and sprint planning</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><b>PokinPokin Arcade: Software Developer &amp; Sales Associate</b><span class="date">Sep 2025 – May 2026</span></div>
+        <ul>
+          <li>Built and shipped a <b>production web platform</b> (<b>React + TypeScript</b>, <b>Node.js/Express</b>) processing <b>~3,000 transactions/month</b> for <b>~200 members</b>, saving <b>~6 staff-hours/week</b></li>
+          <li>Designed a <b>PostgreSQL</b> schema and <b>RESTful API</b> with <b>row-level security</b> (RBAC), eliminating <b>~15 billing disputes/month</b></li>
+          <li>Shipped an <b>internal admin dashboard</b> for staff, cutting end-of-day reconciliation from ~30 min to <b>under 5 min</b></li>
+        </ul>
+      </div>
+
+      <h2>Projects</h2>
+      <div class="entry">
+        <div class="entry-head"><b>Retrieval-Augmented Support Agent (LLM): Python, Anthropic Claude API</b><span class="date">Jul 2026</span></div>
+        <div class="sub">Individual Project</div>
+        <ul>
+          <li>Implemented a <b>RAG pipeline from scratch</b> (<b>TF-IDF + cosine similarity</b> over a markdown knowledge base) to ground answers and <b>reduce hallucinations</b></li>
+          <li>Built a <b>stateful tool-calling loop</b> over four tools with <b>human-in-the-loop guardrails</b> that block sensitive actions and route low-confidence queries to escalation</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><b>Smart Air: Pediatric Asthma Management App (Java, Firebase)</b><span class="date">Oct 2025 – Dec 2025</span></div>
+        <div class="sub">Team Leader</div>
+        <ul>
+          <li><b>Led a team</b> translating <b>36 user stories</b> into a working <b>Android</b> MVP with <b>Firebase Auth</b>, <b>real-time sync</b>, and <b>role-based views</b> for patients, parents, and doctors</li>
+          <li>Designed a modular <b>MVP / OOP architecture</b> with <b>JUnit + Mockito</b> tests, <b>~95% coverage</b> on business logic</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span data-year>2026</span> Perry Qiu</span>
+    <span><a href="index.html">← back to portfolio</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
